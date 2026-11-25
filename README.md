@@ -97,8 +97,10 @@ It exits with code 1 when it finds an error.
 `sort:apply` does not remove duplicate `service_id` values. Fix duplicates manually.
 Stage the changes after `sort:apply`.
 
+The CI workflow and the pre-commit hook run `sort:check`.
+
 The `source/whotracksme.json` and `source/whotracksme_companies.json` files are fetched from whotracks.me.
-Do not edit or sort them.
+Do not edit or sort them. The pre-commit hook warns when one of them is staged.
 
 ## How to add new or rewrite whotracks.me data
 

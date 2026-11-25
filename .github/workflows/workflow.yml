@@ -27,6 +27,9 @@ jobs:
           yarn install
           yarn lint
 
+      - name: Check sorting
+        run: yarn sort:check
+
   deploy:
     runs-on: ubuntu-latest
     steps:
