@@ -48,6 +48,7 @@ export function readSource(cwd, relativePath, selector = WORKTREE_SELECTOR) {
             cwd,
             encoding: 'utf8',
             maxBuffer: GIT_MAX_BUFFER,
+            stdio: ['ignore', 'pipe', 'pipe'],
         });
     } catch (error) {
         const detail = `${error.stderr || error.message}`.trim();

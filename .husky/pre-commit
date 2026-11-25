@@ -1,6 +1,2 @@
-if git diff --cached --name-only | grep -Eq '^source/whotracksme(_companies)?\.json$'; then
-    echo "Warning: source/whotracksme*.json are fetched from whotracks.me. Do not edit them manually."
-fi
-
 node scripts/check-data.mjs --staged || exit 1
 node scripts/sort-source.mjs --check --staged || exit 1

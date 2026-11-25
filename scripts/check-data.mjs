@@ -1,5 +1,10 @@
+import {
+    loadSource,
+    parseSelector,
+    readSource,
+    sourceExists,
 // eslint-disable-next-line import/extensions, import/no-unresolved
-import { loadSource, parseSelector, sourceExists } from './source-files.mjs';
+} from './source-files.mjs';
 
 const TRACKERS_FILE = 'source/whotracksme.json';
 const COMPANIES_FILE = 'source/whotracksme_companies.json';
@@ -247,6 +252,44 @@ function printErrors(reports) {
 }
 
 /**
+ * Collects warnings for whotracksme files that differ from HEAD.
+ *
+ * The warning is only reported for the working tree and the index, because
+ * a revision is checked as a whole by the pre-push hook.
+ *
+ * @param {string} cwd Working directory.
+ * @param {Array<{file: string, text: string}>} files Loaded files.
+ * @param {object} selector Source selector.
+ * @returns {string[]} Warning lines.
+ */
+function collectHeadWarnings(cwd, files, selector) {
+    if (selector.kind === 'rev') {
+        return [];
+    }
+
+    const warnings = [];
+
+    files.forEach((file) => {
+        let headText;
+
+        try {
+            headText = readSource(cwd, file.file, { kind: 'rev', sha: 'HEAD' });
+        } catch (error) {
+            return;
+        }
+
+        if (headText !== file.text) {
+            warnings.push([
+                `Warning: ${file.file} differs from HEAD.`,
+                'The file is fetched from whotracks.me. Review the change.',
+            ].join(' '));
+        }
+    });
+
+    return warnings;
+}
+
+/**
  * Runs the CLI.
  *
  * @returns {number} Process exit code.
@@ -312,6 +355,21 @@ function main() {
             errors: checkCompaniesData(companiesFile.data),
         },
     ];
+
+    const warnings = collectHeadWarnings(process.cwd(), [
+        {
+            file: TRACKERS_FILE,
+            text: trackersFile.text,
+        },
+        {
+            file: COMPANIES_FILE,
+            text: companiesFile.text,
+        },
+    ], parsed.selector);
+
+    warnings.forEach((warning) => {
+        process.stderr.write(`${warning}\n`);
+    });
 
     if (printErrors(reports)) {
         return 1;

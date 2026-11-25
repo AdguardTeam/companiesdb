@@ -113,16 +113,15 @@ node scripts/check-data.mjs --rev HEAD
 `sort:apply` works only with the working tree.
 
 The `source/whotracksme.json` and `source/whotracksme_companies.json` files are fetched from whotracks.me.
-Do not edit or sort them. The pre-commit hook warns when one of them is staged.
+Do not edit or sort them. The pre-commit hook warns when one of them differs from `HEAD`.
 
 ### Git hooks
 
 Husky installs the hooks during `yarn install` (the `prepare` script).
 
-- `pre-commit` always checks the staged files with `check:data --staged` and
-  `sort:check --staged`. It also warns when `source/whotracksme.json` or
-  `source/whotracksme_companies.json` is staged; the warning does not block the
-  commit.
+- `pre-commit` always checks the staged files: `check:data --staged` warns when
+  `source/whotracksme.json` or `source/whotracksme_companies.json` differs from
+  `HEAD` (non-blocking), and `sort:check --staged` checks the sorting.
 - `pre-push` checks every pushed ref with `check:data --rev` and
   `sort:check --rev`, and warns when the pushed range touches a whotracksme file.
 - CI checks the committed tree with `yarn lint`, `yarn sort:check`, and

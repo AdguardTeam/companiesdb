@@ -8,6 +8,11 @@ import { fileURLToPath } from 'node:url';
 
 const SCRIPT_PATH = fileURLToPath(new URL('./check-data.mjs', import.meta.url));
 
+const TRACKERS_DIFF_WARNING = [
+    'Warning: source/whotracksme.json differs from HEAD.',
+    'The file is fetched from whotracks.me. Review the change.',
+].join(' ');
+
 /**
  * Returns valid fixture data for both whotracks.me files.
  *
@@ -437,3 +442,79 @@ test('reports empty raw categories with overrides present', () => {
 test('reports string raw categories with overrides present', () => {
     expectInvalidCategories('x');
 });
+
+test('warns about a valid worktree change', () => withTempDirectory((directory) => {
+    initRepository(directory);
+
+    const data = fixtures();
+    data['source/whotracksme.json'].timeUpdated = '2024-02-02';
+    writeJson(directory, 'source/whotracksme.json', data['source/whotracksme.json']);
+
+    const result = runCli(directory, []);
+
+    assert.equal(result.status, 0);
+    assert.equal(result.stderr, `${TRACKERS_DIFF_WARNING}\n`);
+
+    const stagedResult = runCli(directory, ['--staged']);
+
+    assert.equal(stagedResult.status, 0);
+    assert.equal(stagedResult.stderr, '');
+}));
+
+test('warns about a staged change', () => withTempDirectory((directory) => {
+    initRepository(directory);
+
+    const data = fixtures();
+    data['source/whotracksme.json'].timeUpdated = '2024-02-02';
+    writeJson(directory, 'source/whotracksme.json', data['source/whotracksme.json']);
+
+    const add = runGit(directory, ['add', 'source/whotracksme.json']);
+    assert.equal(add.status, 0, add.stderr);
+
+    const result = runCli(directory, ['--staged']);
+
+    assert.equal(result.status, 0);
+    assert.equal(result.stderr, `${TRACKERS_DIFF_WARNING}\n`);
+
+    const worktreeResult = runCli(directory, []);
+
+    assert.equal(worktreeResult.status, 0);
+    assert.equal(worktreeResult.stderr, `${TRACKERS_DIFF_WARNING}\n`);
+}));
+
+test('does not warn when the files match HEAD', () => withTempDirectory((directory) => {
+    initRepository(directory);
+
+    const result = runCli(directory, []);
+
+    assert.equal(result.status, 0);
+    assert.equal(result.stderr, '');
+}));
+
+test('does not warn about HEAD in revision mode', () => withTempDirectory((directory) => {
+    initRepository(directory);
+
+    const data = fixtures();
+    data['source/whotracksme.json'].timeUpdated = '2024-02-02';
+    writeJson(directory, 'source/whotracksme.json', data['source/whotracksme.json']);
+
+    const result = runCli(directory, ['--rev', 'HEAD']);
+
+    assert.equal(result.status, 0);
+    assert.equal(result.stderr, '');
+}));
+
+test('warns and fails on a broken change', () => withTempDirectory((directory) => {
+    initRepository(directory);
+
+    const data = fixtures();
+    data['source/whotracksme.json'].trackerDomains['broken.example'] = 'missing';
+    writeJson(directory, 'source/whotracksme.json', data['source/whotracksme.json']);
+
+    const result = runCli(directory, []);
+
+    assert.equal(result.status, 1);
+    assert.ok(result.stderr.startsWith(`${TRACKERS_DIFF_WARNING}\n`));
+    assert.match(result.stderr, /Data errors found: source\/whotracksme\.json/);
+    assert.match(result.stderr, /domain "broken\.example" references unknown tracker "missing"/);
+}));
