@@ -6,7 +6,10 @@
     "scripts": {
         "convert": "ts-node index.ts",
         "translate": "ts-node translate.ts",
-        "lint": "eslint ."
+        "lint": "eslint .",
+        "sort:apply": "node scripts/sort-source.mjs --apply",
+        "sort:check": "node scripts/sort-source.mjs --check",
+        "test": "node --test scripts/sort-source.test.mjs"
     },
     "author": "AdGuard",
     "license": "CC-BY-SA-4.0",

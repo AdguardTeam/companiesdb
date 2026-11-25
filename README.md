@@ -9,6 +9,7 @@ In addition, there's also a file with companies metadata that we use in AdGuard 
 - [Workflow](#workflow)
 - [Naming of branches and commits](#naming-of-branches-and-commits)
 - [Assignment of files](#assignment-of-files)
+- [Sorting](#sorting)
 - [How to add new or rewrite whotracks.me data](#how-to-add-new-or-rewrite-whotracksme-data)
   - [How to add a new company or overwrite whotracks.me data](#how-to-add-a-new-company-or-overwrite-whotracksme-data)
   - [How to add a new tracker or overwrite whotracks.me data](#how-to-add-a-new-tracker-or-overwrite-whotracksme-data)
@@ -64,9 +65,40 @@ The list of trackers and companies is generated from the database [whotracks.me]
 
 - [source/vpn_services.json] contains a list of "Services" that can be added to exclusions in AdGuard VPN apps.
   This file is composed manually and not built from other sources.
-  New services should be added in alphabetical order.
+  Add new services in sorted order. See [Sorting](#sorting).
 - [dist/vpn_services.json] — just a copy of [source/vpn_services.json] with automatically added update time
   if the service has been added or modified.
+
+## Sorting
+
+The manually maintained files in `source/` must be sorted. The comparison uses byte order.
+
+| File                       | Sorted part      | Rule                    |
+| -------------------------- | ---------------- | ----------------------- |
+| `source/companies.json`    | `companies`      | By company ID (key).    |
+| `source/trackers.json`     | `trackers`       | By tracker ID (key).    |
+| `source/trackers.json`     | `trackerDomains` | By tracker ID (value).  |
+| `source/vpn_services.json` | Array items      | By `service_id`.        |
+
+The `categories` object in `source/trackers.json` is not sorted.
+Keys and `service_id` values must be unique.
+Do not change the field order inside objects.
+
+Run these commands from the repository root:
+
+```bash
+yarn sort:check
+yarn sort:apply
+```
+
+`sort:check` verifies the order, the duplicates, and the formatting.
+It exits with code 1 when it finds an error.
+`sort:apply` sorts the files and normalizes the formatting (4 spaces, LF, final newline).
+`sort:apply` does not remove duplicate `service_id` values. Fix duplicates manually.
+Stage the changes after `sort:apply`.
+
+The `source/whotracksme.json` and `source/whotracksme_companies.json` files are fetched from whotracks.me.
+Do not edit or sort them.
 
 ## How to add new or rewrite whotracks.me data
 
@@ -77,7 +109,7 @@ If you need to add new data or to rewrite [whotracks.me] data:
 
 > **Warning**
 >
-> Add companies and tracker names in alphabetical order. Add tracker domains alphabetically **by value.**
+> Add companies and tracker IDs in sorted order. Add tracker domains sorted **by value.** See [Sorting](#sorting).
 
 ### How to add a new company or overwrite whotracks.me data
 
