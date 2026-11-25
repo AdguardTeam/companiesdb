@@ -382,6 +382,18 @@
         "icon_domain": "ebay.com"
     },
     {
+        "service_id": "electronic_arts",
+        "service_name": "Electronic Arts",
+        "categories": [
+            "GAMES"
+        ],
+        "domains": [
+            "origin.com",
+            "ea.com"
+        ],
+        "icon_domain": "help.ea.com"
+    },
+    {
         "service_id": "epicgames",
         "service_name": "Epic Games",
         "categories": [
@@ -1041,18 +1053,6 @@
             "openai.com"
         ],
         "icon_domain": "openai.com"
-    },
-    {
-        "service_id": "electronic_arts",
-        "service_name": "Electronic Arts",
-        "categories": [
-            "GAMES"
-        ],
-        "domains": [
-            "origin.com",
-            "ea.com"
-        ],
-        "icon_domain": "help.ea.com"
     },
     {
         "service_id": "ozon",

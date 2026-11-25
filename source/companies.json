@@ -1,20 +1,60 @@
 {
     "timeUpdated": "2022-04-13T08:24:53.623Z",
     "companies": {
+        "1822direkt": {
+            "name": "1822direkt",
+            "websiteUrl": "https://www.1822direkt.de/",
+            "description": "1822direkt provides online banking and financial services."
+        },
+        "1und1": {
+            "name": "1&1 IONOS",
+            "websiteUrl": "http://www.ionos.com/",
+            "description": "1&1 IONOS provides web hosting solutions for private users, as well as high-end products for small-and medium-sized businesses."
+        },
+        "24-ads.com": {
+            "name": "24-ADS",
+            "websiteUrl": "http://www.24-ads.com/",
+            "description": "24 - Ads is a consulting agency that offers publishing and advertising services."
+        },
+        "24smi": {
+            "name": "24msi.org",
+            "websiteUrl": "https://24smi.org/",
+            "description": "A news portal about show business and gossip, the latest events in Russia and the world, exclusive interviews, news from the world of cinema and television, interesting facts and much more."
+        },
+        "3gpp": {
+            "name": "3GPP",
+            "websiteUrl": "https://www.3gpp.org/",
+            "description": "The 3GPP Network is a mobile technology standard for bridging core cellular networks with the Internet. Services include enabling WiFi calling, roaming, and signaling."
+        },
+        "4chan": {
+            "name": "4Chan",
+            "websiteUrl": "https://www.4chan.org/",
+            "description": "4chan is an image-based bulletin board where users can post comments and share images."
+        },
+        "4finance": {
+            "name": "4finance.com",
+            "websiteUrl": "https://4finance.com/",
+            "description": "4Europe’s largest online and mobile consumer lending group, providing convenient and responsible access to credit across 11 countries."
+        },
+        "7tv": {
+            "name": "7tv.app",
+            "websiteUrl": "https://www.7tv.app/",
+            "description": "The Emote Platform for All. Manage hundreds of emotes for your Twitch or YouTube channels with ease."
+        },
         "adguard": {
             "name": "AdGuard",
             "websiteUrl": "https://adguard.com/",
             "description": "AdGuard offers apps for Android, iOS, Windows, and Mac. With them, you can block ads in browsers and apps, prevent websites and companies from tracking you, and protect yourself from phishing and malware."
         },
-        "adobe": {
-            "name": "Adobe Inc.",
-            "websiteUrl": "http://www.adobe.com/",
-            "description": "Adobe provides digital media and digital marketing solutions."
-        },
         "admixer": {
             "name": "Admixer",
             "websiteUrl": "https://admixer.com/",
             "description": "A supply-side platform that connects publishers with global advertisers and agencies, supporting all ad formats and offering real-time revenue optimization."
+        },
+        "adobe": {
+            "name": "Adobe Inc.",
+            "websiteUrl": "http://www.adobe.com/",
+            "description": "Adobe provides digital media and digital marketing solutions."
         },
         "adprofex": {
             "name": "AdProfex",
@@ -36,15 +76,15 @@
             "websiteUrl": "https://www.akamai.com/",
             "description": "Akamai is a cloud based content delivery network. They offer application performance services, solutions for digital media and software distribution and storage, online advertising services and other specialized/ Internet-based offerings."
         },
-        "apple": {
-            "name": "Apple Inc.",
-            "websiteUrl": "http://www.apple.com/",
-            "description": "Apple is an American multinational corporation that designs and markets consumer electronics, computer software, and personal computers."
-        },
         "apollo_global_management": {
             "name": "Apollo Global Management, Inc.",
             "websiteUrl": "https://www.apollo.com/",
             "description": "Apollo Global Management, Inc. is an American private equity firm. It provides investment management and invests in credit, private equity, and real assets."
+        },
+        "apple": {
+            "name": "Apple Inc.",
+            "websiteUrl": "http://www.apple.com/",
+            "description": "Apple is an American multinational corporation that designs and markets consumer electronics, computer software, and personal computers."
         },
         "appsflyer": {
             "name": "AppsFlyer",
@@ -141,11 +181,6 @@
             "websiteUrl": "https://domain.glass/",
             "description": "DNS Record, IP address hostname, and WHOIS lookup information."
         },
-        "element": {
-            "name": "Element",
-            "websiteUrl": "https://element.io/",
-            "description": "Element is a Matrix-based end-to-end encrypted messenger and secure collaboration app."
-        },
         "edgio": {
             "name": "Edgio",
             "websiteUrl": "https://edg.io/",
@@ -155,6 +190,11 @@
             "name": "Electronic Arts",
             "websiteUrl": "https://www.ea.com/",
             "description": "Electronic Arts delivers games, content, and online services for internet-connected consoles, PCs, mobile phones, and tablets."
+        },
+        "element": {
+            "name": "Element",
+            "websiteUrl": "https://element.io/",
+            "description": "Element is a Matrix-based end-to-end encrypted messenger and secure collaboration app."
         },
         "facebook": {
             "name": "Facebook",
@@ -175,6 +215,11 @@
             "name": "Google",
             "websiteUrl": "http://www.google.com",
             "description": "Google LLC is an American multinational technology company that specializes in Internet-related services and products, which include online advertising technologies, search engine, cloud computing, software, and hardware."
+        },
+        "ibexa": {
+            "name": "Ibexa Personalizaton Software",
+            "websiteUrl": "https://www.ibexa.co.net/",
+            "description": "Ibexa centers on digital transformation, content management, consultation and training to help B2B companies in digital sales strategies."
         },
         "id5-sync": {
             "name": "ID5 Sync",
@@ -276,6 +321,11 @@
             "websiteUrl": "https://www.netify.ai/",
             "description": "Netify provides network intelligence and visibility."
         },
+        "network_time_foundation": {
+            "name": "Network Time Foundation",
+            "websiteUrl": "https://www.nwtime.org/",
+            "description": "Network Time Foundation provides direct services and support to improve the state of accurate computer network timekeeping."
+        },
         "nine_entertainment": {
             "name": "Nine Entertainment Co.",
             "websiteUrl": "https://www.nineforbrands.com.au/",
@@ -290,11 +340,6 @@
             "name": "Notion Labs Inc.",
             "websiteUrl": "https://www.notion.so/",
             "description": "Notion Labs, Inc. provides technology solutions. The Company offers an all-in-one workspace for teams and companies to share documents and knowledge, manage projects, and collaborate."
-        },
-        "network_time_foundation": {
-            "name": "Network Time Foundation",
-            "websiteUrl": "https://www.nwtime.org/",
-            "description": "Network Time Foundation provides direct services and support to improve the state of accurate computer network timekeeping."
         },
         "openai": {
             "name": "OpenAI",
@@ -426,30 +471,20 @@
             "websiteUrl": "https://vk.company",
             "description": "VK is a Russian technology company. It started in 1998 as an e-mail service and went on to become a major corporate figure in the Russian-speaking segment of the Internet."
         },
-        "yandex": {
-            "name": "Yandex",
-            "websiteUrl": "https://www.yandex.com/",
-            "description": "Yandex is a Russian search engine and Internet services firm. They also offer a variety of other online services including: news, weather, traffic, maps, personal email, and a web analytics platform. Yandex also operates an ad network."
-        },
-        "ibexa": {
-            "name": "Ibexa Personalizaton Software",
-            "websiteUrl": "https://www.ibexa.co.net/",
-            "description": "Ibexa centers on digital transformation, content management, consultation and training to help B2B companies in digital sales strategies."
-        },
         "xenmedia": {
             "name": "Xen Media",
             "websiteUrl": "https://www.xenmedia.net/",
             "description": "Xen Media offers media planning, video production, digital marketing, SEO, social media marketing, website and app development services."
         },
-        "xiaomi": {
-            "name": "Xiaomi Inc.",
-            "websiteUrl": "https://www.mi.com/",
-            "description": "Xiaomi is a Chinese designer and manufacturer of consumer electronics and related software, home appliances, and household hardware. "
-        },
         "xhamster": {
             "name": "xHamster",
             "websiteUrl": "https://xhamster.com/",
             "description": "xHamster is a Cypriot pornographic media and social networking site headquartered in Limassol, Cyprus."
+        },
+        "xiaomi": {
+            "name": "Xiaomi Inc.",
+            "websiteUrl": "https://www.mi.com/",
+            "description": "Xiaomi is a Chinese designer and manufacturer of consumer electronics and related software, home appliances, and household hardware. "
         },
         "xnxx": {
             "name": "XNXX",
@@ -471,6 +506,11 @@
             "websiteUrl": "https://yabbi.me/",
             "description": "A Russian technology company engaged in the development of software systems for advertisers and publishers specializing in mobile applications."
         },
+        "yandex": {
+            "name": "Yandex",
+            "websiteUrl": "https://www.yandex.com/",
+            "description": "Yandex is a Russian search engine and Internet services firm. They also offer a variety of other online services including: news, weather, traffic, maps, personal email, and a web analytics platform. Yandex also operates an ad network."
+        },
         "youporn": {
             "name": "YouPorn",
             "websiteUrl": "https://www.youporn.com/",
@@ -480,46 +520,6 @@
             "name": "ZeusClicks",
             "websiteUrl": "http://zeusclicks.com/",
             "description": "ZeusClicks is a leading digital advertising firm with high impact direct response marketing."
-        },
-        "1822direkt": {
-            "name": "1822direkt",
-            "websiteUrl": "https://www.1822direkt.de/",
-            "description": "1822direkt provides online banking and financial services."
-        },
-        "1und1": {
-            "name": "1&1 IONOS",
-            "websiteUrl": "http://www.ionos.com/",
-            "description": "1&1 IONOS provides web hosting solutions for private users, as well as high-end products for small-and medium-sized businesses."
-        },
-        "24-ads.com": {
-            "name": "24-ADS",
-            "websiteUrl": "http://www.24-ads.com/",
-            "description": "24 - Ads is a consulting agency that offers publishing and advertising services."
-        },
-        "24smi": {
-            "name": "24msi.org",
-            "websiteUrl": "https://24smi.org/",
-            "description": "A news portal about show business and gossip, the latest events in Russia and the world, exclusive interviews, news from the world of cinema and television, interesting facts and much more."
-        },
-        "3gpp": {
-            "name": "3GPP",
-            "websiteUrl": "https://www.3gpp.org/",
-            "description": "The 3GPP Network is a mobile technology standard for bridging core cellular networks with the Internet. Services include enabling WiFi calling, roaming, and signaling."
-        },
-        "4chan": {
-            "name": "4Chan",
-            "websiteUrl": "https://www.4chan.org/",
-            "description": "4chan is an image-based bulletin board where users can post comments and share images."
-        },
-        "4finance": {
-            "name": "4finance.com",
-            "websiteUrl": "https://4finance.com/",
-            "description": "4Europe’s largest online and mobile consumer lending group, providing convenient and responsible access to credit across 11 countries."
-        },
-        "7tv": {
-            "name": "7tv.app",
-            "websiteUrl": "https://www.7tv.app/",
-            "description": "The Emote Platform for All. Manage hundreds of emotes for your Twitch or YouTube channels with ease."
         }
     }
 }

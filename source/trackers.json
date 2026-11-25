@@ -20,6 +20,60 @@
         "101": "mobile_analytics"
     },
     "trackers": {
+        "1822direkt.de": {
+            "name": "1822direkt.de",
+            "categoryId": 8,
+            "url": "https://www.1822direkt.de/",
+            "companyId": "1822direkt"
+        },
+        "1und1": {
+            "name": "1&1 IONOS",
+            "categoryId": 8,
+            "url": "http://www.ionos.com/",
+            "companyId": "1und1"
+        },
+        "24-ads.com": {
+            "name": "24-ADS",
+            "categoryId": 4,
+            "url": "http://www.24-ads.com/",
+            "companyId": "24-ads.com"
+        },
+        "24smi": {
+            "name": "24SMI",
+            "categoryId": 8,
+            "url": "https://24smi.org/",
+            "companyId": "24smi"
+        },
+        "3gpp": {
+            "name": "3GPP Network",
+            "categoryId": 5,
+            "url": "https://www.3gpp.org/",
+            "companyId": "3gpp"
+        },
+        "4chan": {
+            "name": "4Chan",
+            "categoryId": 8,
+            "url": "https://www.4chan.org/",
+            "companyId": "4chan"
+        },
+        "4finance_com": {
+            "name": "4finance",
+            "categoryId": 2,
+            "url": "https://4finance.com/",
+            "companyId": "4finance"
+        },
+        "7plus": {
+            "name": "7plus",
+            "categoryId": 0,
+            "url": "https://7plus.com.au/",
+            "companyId": "seven_group_holdings"
+        },
+        "7tv.de": {
+            "name": "7tv.app",
+            "categoryId": 0,
+            "url": "https://www.7tv.app/",
+            "companyId": "7tv"
+        },
         "abc": {
             "name": "Australian Broadcasting Corporation",
             "categoryId": 8,
@@ -260,16 +314,16 @@
             "url": "https://digioh.com/",
             "companyId": "digioh"
         },
-        "disneystreaming": {
-            "name": "Disney Streaming",
-            "categoryId": 0,
-            "url": "https://press.disneyplus.com",
-            "companyId": "disney"
-        },
         "disneyplus": {
             "name": "Disney+",
             "categoryId": 0,
             "url": "https://www.disneyplus.com/",
+            "companyId": "disney"
+        },
+        "disneystreaming": {
+            "name": "Disney Streaming",
+            "categoryId": 0,
+            "url": "https://press.disneyplus.com",
             "companyId": "disney"
         },
         "domainglass": {
@@ -386,12 +440,6 @@
             "url": "http://www.flurry.com/",
             "companyId": "apollo_global_management"
         },
-        "freeview": {
-            "name": "Freeview",
-            "categoryId": 0,
-            "url": "https://freeview.com.au/",
-            "companyId": "freeview"
-        },
         "fox_sports": {
             "name": "Fox Sports",
             "categoryId": 0,
@@ -403,6 +451,12 @@
             "categoryId": 0,
             "url": "https://foxtel.com.au/",
             "companyId": "news_corp"
+        },
+        "freeview": {
+            "name": "Freeview",
+            "categoryId": 0,
+            "url": "https://freeview.com.au/",
+            "companyId": "freeview"
         },
         "gameanalytics": {
             "name": "GameAnalytics",
@@ -518,18 +572,6 @@
             "url": "https://workspace.google.com/",
             "companyId": "google"
         },
-        "imgur": {
-            "name": "Imgur",
-            "categoryId": 8,
-            "url": "https://imgur.com/",
-            "companyId": "medialab"
-        },
-        "iqiyi": {
-            "name": "iQiyi",
-            "categoryId": 0,
-            "url": "https://www.iqiyi.com/",
-            "companyId": "iqiyi"
-        },
         "hockeyapp": {
             "name": "HockeyApp",
             "categoryId": 101,
@@ -548,17 +590,29 @@
             "url": "https://identrust.com/",
             "companyId": "identrust"
         },
-        "ironsource": {
-            "name": "ironSource Ltd.",
-            "categoryId": 4,
-            "url": "https://www.is.com",
-            "companyId": "unity"
+        "imgur": {
+            "name": "Imgur",
+            "categoryId": 8,
+            "url": "https://imgur.com/",
+            "companyId": "medialab"
         },
         "instagram_com": {
             "name": "Instagram",
             "categoryId": 8,
             "url": "https://www.facebook.com/",
             "companyId": "meta"
+        },
+        "iqiyi": {
+            "name": "iQiyi",
+            "categoryId": 0,
+            "url": "https://www.iqiyi.com/",
+            "companyId": "iqiyi"
+        },
+        "ironsource": {
+            "name": "ironSource Ltd.",
+            "categoryId": 4,
+            "url": "https://www.is.com",
+            "companyId": "unity"
         },
         "isolarcloud": {
             "name": "iSolarCloud",
@@ -668,17 +722,17 @@
             "url": "https://mega.io/",
             "companyId": "meganz"
         },
-        "msedge": {
-            "name": "Microsoft Edge",
-            "categoryId": 8,
-            "url": "https://www.microsoft.com/en-us/edge",
-            "companyId": "microsoft"
-        },
         "mozilla": {
             "name": "Mozilla Foundation",
             "categoryId": 8,
             "url": "https://www.mozilla.org/",
             "companyId": "mozilla"
+        },
+        "msedge": {
+            "name": "Microsoft Edge",
+            "categoryId": 8,
+            "url": "https://www.microsoft.com/en-us/edge",
+            "companyId": "microsoft"
         },
         "nab": {
             "name": "National Australia Bank",
@@ -722,17 +776,17 @@
             "url": "https://ntp.org/",
             "companyId": "network_time_foundation"
         },
-        "openai": {
-            "name": "OpenAI",
-            "categoryId": 8,
-            "url": "https://openai.com/",
-            "companyId": "openai"
-        },
         "open_adstream": {
             "name": "Open Adstream",
             "categoryId": 4,
             "url": "https://about.ads.microsoft.com/en-us/solutions/xandr/xandr-premium-programmatic-advertising",
             "companyId": "microsoft"
+        },
+        "openai": {
+            "name": "OpenAI",
+            "categoryId": 8,
+            "url": "https://openai.com/",
+            "companyId": "openai"
         },
         "oppo": {
             "name": "OPPO",
@@ -920,17 +974,17 @@
             "url": "https://www.sonos.com/",
             "companyId": "sonos"
         },
-        "supercell": {
-            "name": "Supercell",
-            "categoryId": 2,
-            "url": "https://supercell.com/",
-            "companyId": "supercell"
-        },
         "streamotion": {
             "name": "Streamotion",
             "categoryId": 0,
             "url": "https://streamotion.com.au/",
             "companyId": "news_corp"
+        },
+        "supercell": {
+            "name": "Supercell",
+            "categoryId": 2,
+            "url": "https://supercell.com/",
+            "companyId": "supercell"
         },
         "switchtv": {
             "name": "Switch Media",
@@ -1052,17 +1106,17 @@
             "url": "https://www.xenmedia.net/",
             "companyId": "xenmedia"
         },
-        "xiaomi": {
-            "name": "Xiaomi",
-            "categoryId": 8,
-            "url": "https://www.mi.com/",
-            "companyId": "xiaomi"
-        },
         "xhamster": {
             "name": "xHamster",
             "categoryId": 3,
             "url": "https://xhamster.com/",
             "companyId": "xhamster"
+        },
+        "xiaomi": {
+            "name": "Xiaomi",
+            "categoryId": 8,
+            "url": "https://www.mi.com/",
+            "companyId": "xiaomi"
         },
         "xnxx_cdn": {
             "name": "XNXX",
@@ -1135,60 +1189,6 @@
             "categoryId": 8,
             "url": "http://www.zimbio.com/",
             "companyId": "livinglymedia"
-        },
-        "1822direkt.de": {
-            "name": "1822direkt.de",
-            "categoryId": 8,
-            "url": "https://www.1822direkt.de/",
-            "companyId": "1822direkt"
-        },
-        "1und1": {
-            "name": "1&1 IONOS",
-            "categoryId": 8,
-            "url": "http://www.ionos.com/",
-            "companyId": "1und1"
-        },
-        "24-ads.com": {
-            "name": "24-ADS",
-            "categoryId": 4,
-            "url": "http://www.24-ads.com/",
-            "companyId": "24-ads.com"
-        },
-        "24smi": {
-            "name": "24SMI",
-            "categoryId": 8,
-            "url": "https://24smi.org/",
-            "companyId": "24smi"
-        },
-        "3gpp": {
-            "name": "3GPP Network",
-            "categoryId": 5,
-            "url": "https://www.3gpp.org/",
-            "companyId": "3gpp"
-        },
-        "4chan": {
-            "name": "4Chan",
-            "categoryId": 8,
-            "url": "https://www.4chan.org/",
-            "companyId": "4chan"
-        },
-        "4finance_com": {
-            "name": "4finance",
-            "categoryId": 2,
-            "url": "https://4finance.com/",
-            "companyId": "4finance"
-        },
-        "7plus": {
-            "name": "7plus",
-            "categoryId": 0,
-            "url": "https://7plus.com.au/",
-            "companyId": "seven_group_holdings"
-        },
-        "7tv.de": {
-            "name": "7tv.app",
-            "categoryId": 0,
-            "url": "https://www.7tv.app/",
-            "companyId": "7tv"
         }
     },
     "trackerDomains": {
@@ -1830,10 +1830,10 @@
         "oztam.com.au": "oztam",
         "btloader.com": "pagefair",
         "perfops.io": "perfops",
-        "popcashjs.b-cdn.net": "popcash",
         "plex.bz": "plex",
         "plex.direct": "plex",
         "plex.tv": "plex",
+        "popcashjs.b-cdn.net": "popcash",
         "reports.proton.me": "proton_ag",
         "qualcomm.com": "qualcomm",
         "gpsonextra.net": "qualcomm_location_service",
@@ -1960,9 +1960,9 @@
         "sync-transcend-cdn.com": "transcend",
         "transcend-cdn.com": "transcend",
         "transcend.io": "transcend",
+        "usertrust.com": "trustlogo",
         "twttr.com": "twitter",
         "x.com": "twitter",
-        "usertrust.com": "trustlogo",
         "ubuntu.com": "ubuntu",
         "ubuntucompanyservices.co.za": "ubuntu",
         "unity.com": "unity",
