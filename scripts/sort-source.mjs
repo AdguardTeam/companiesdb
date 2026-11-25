@@ -1,9 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
+// eslint-disable-next-line import/extensions, import/no-unresolved
+import { loadSource, parseSelector } from './source-files.mjs';
 
 const MAX_REPORTED_IDS = 100;
 const MAX_ANNOTATIONS = 10;
-const USAGE = 'Usage: node scripts/sort-source.mjs <--check|--apply>';
+const USAGE = 'Usage: node scripts/sort-source.mjs <--check|--apply> [--staged | --rev <sha>]';
 
 /**
  * Describes the source files that need sorting.
@@ -162,33 +164,15 @@ function collectDuplicateIds(section, value) {
  *
  * @param {string} cwd Working directory.
  * @param {object} rule File rule.
+ * @param {object} selector Source selector.
  * @returns {object} Loaded file.
  */
-function loadFile(cwd, rule) {
-    const filePath = path.join(cwd, rule.file);
-    let text;
-
-    try {
-        text = fs.readFileSync(filePath, 'utf8');
-    } catch (error) {
-        if (error.code === 'ENOENT') {
-            throw new Error(`Cannot read ${rule.file}: file not found.`);
-        }
-
-        throw new Error(`Cannot read ${rule.file}: ${error.message}`);
-    }
-
-    let data;
-
-    try {
-        data = JSON.parse(text);
-    } catch (error) {
-        throw new Error(`Cannot parse ${rule.file}: ${error.message}`);
-    }
+function loadFile(cwd, rule, selector) {
+    const { text, data } = loadSource(cwd, rule.file, selector);
 
     return {
         rule,
-        filePath,
+        filePath: path.join(cwd, rule.file),
         text,
         data,
     };
@@ -426,17 +410,29 @@ function parseMode(args) {
  * @returns {number} Process exit code.
  */
 function main() {
-    const mode = parseMode(process.argv.slice(2));
+    const parsed = parseSelector(process.argv.slice(2));
+
+    if (parsed.error) {
+        process.stderr.write(`${parsed.error}\n${USAGE}\n`);
+        return 2;
+    }
+
+    const mode = parseMode(parsed.remaining);
 
     if (mode === null) {
         process.stderr.write(`${USAGE}\n`);
         return 2;
     }
 
+    if (mode === 'apply' && parsed.selector.kind !== 'worktree') {
+        process.stderr.write(`--apply works only with the working tree.\n${USAGE}\n`);
+        return 2;
+    }
+
     let files;
 
     try {
-        files = RULES.map((rule) => loadFile(process.cwd(), rule));
+        files = RULES.map((rule) => loadFile(process.cwd(), rule, parsed.selector));
     } catch (error) {
         process.stderr.write(`${error.message}\n`);
         return 2;

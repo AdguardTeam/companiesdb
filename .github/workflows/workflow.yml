@@ -30,6 +30,9 @@ jobs:
       - name: Check sorting
         run: yarn sort:check
 
+      - name: Check whotracks.me data
+        run: yarn check:data
+
   deploy:
     runs-on: ubuntu-latest
     steps:

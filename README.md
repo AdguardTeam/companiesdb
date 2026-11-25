@@ -10,6 +10,7 @@ In addition, there's also a file with companies metadata that we use in AdGuard 
 - [Naming of branches and commits](#naming-of-branches-and-commits)
 - [Assignment of files](#assignment-of-files)
 - [Sorting](#sorting)
+  - [Git hooks](#git-hooks)
 - [How to add new or rewrite whotracks.me data](#how-to-add-new-or-rewrite-whotracksme-data)
   - [How to add a new company or overwrite whotracks.me data](#how-to-add-a-new-company-or-overwrite-whotracksme-data)
   - [How to add a new tracker or overwrite whotracks.me data](#how-to-add-a-new-tracker-or-overwrite-whotracksme-data)
@@ -89,6 +90,7 @@ Run these commands from the repository root:
 ```bash
 yarn sort:check
 yarn sort:apply
+yarn check:data
 ```
 
 `sort:check` verifies the order, the duplicates, and the formatting.
@@ -96,11 +98,37 @@ It exits with code 1 when it finds an error.
 `sort:apply` sorts the files and normalizes the formatting (4 spaces, LF, final newline).
 `sort:apply` does not remove duplicate `service_id` values. Fix duplicates manually.
 Stage the changes after `sort:apply`.
+`check:data` validates the structure and the references of the whotracks.me files.
 
-The CI workflow and the pre-commit hook run `sort:check`.
+By default, the commands read the working tree. Pass `--staged` to check the git
+index, or `--rev <sha>` to check a commit:
+
+```bash
+node scripts/sort-source.mjs --check --staged
+node scripts/sort-source.mjs --check --rev HEAD
+node scripts/check-data.mjs --staged
+node scripts/check-data.mjs --rev HEAD
+```
+
+`sort:apply` works only with the working tree.
 
 The `source/whotracksme.json` and `source/whotracksme_companies.json` files are fetched from whotracks.me.
 Do not edit or sort them. The pre-commit hook warns when one of them is staged.
+
+### Git hooks
+
+Husky installs the hooks during `yarn install` (the `prepare` script).
+
+- `pre-commit` always checks the staged files with `check:data --staged` and
+  `sort:check --staged`. It also warns when `source/whotracksme.json` or
+  `source/whotracksme_companies.json` is staged; the warning does not block the
+  commit.
+- `pre-push` checks every pushed ref with `check:data --rev` and
+  `sort:check --rev`, and warns when the pushed range touches a whotracksme file.
+- CI checks the committed tree with `yarn lint`, `yarn sort:check`, and
+  `yarn check:data`.
+
+`git commit --no-verify` and `git push --no-verify` bypass the local hooks.
 
 ## How to add new or rewrite whotracks.me data
 

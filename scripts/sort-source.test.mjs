@@ -109,12 +109,14 @@ function writeSortedFixtures(directory) {
  * Runs the CLI in a temporary directory.
  *
  * @param {string} directory Temporary directory.
- * @param {string} mode CLI mode.
+ * @param {string|string[]} args CLI arguments.
  * @param {object} env Extra environment variables.
  * @returns {object} Spawn result.
  */
-function runCli(directory, mode, env = {}) {
-    return spawnSync(process.execPath, [SCRIPT_PATH, mode], {
+function runCli(directory, args, env = {}) {
+    const cliArgs = Array.isArray(args) ? args : [args];
+
+    return spawnSync(process.execPath, [SCRIPT_PATH, ...cliArgs], {
         cwd: directory,
         encoding: 'utf8',
         env: {
@@ -123,6 +125,51 @@ function runCli(directory, mode, env = {}) {
             ...env,
         },
     });
+}
+
+/**
+ * Runs git in a temporary directory.
+ *
+ * @param {string} directory Temporary directory.
+ * @param {string[]} args Git arguments.
+ * @returns {object} Spawn result.
+ */
+function runGit(directory, args) {
+    return spawnSync('git', args, {
+        cwd: directory,
+        encoding: 'utf8',
+    });
+}
+
+/**
+ * Initializes a git repository with committed sorted fixture files.
+ *
+ * @param {string} directory Temporary directory.
+ * @returns {void}
+ */
+function initRepository(directory) {
+    const commands = [
+        ['init', '-q'],
+        ['config', 'user.email', 'test@example.com'],
+        ['config', 'user.name', 'Test User'],
+        ['config', 'core.autocrlf', 'false'],
+        ['config', 'core.hooksPath', '.git/hooks'],
+        ['config', 'commit.gpgsign', 'false'],
+    ];
+
+    commands.forEach((args) => {
+        const result = runGit(directory, args);
+
+        assert.equal(result.status, 0, `git ${args.join(' ')}: ${result.stderr}`);
+    });
+
+    writeSortedFixtures(directory);
+
+    const add = runGit(directory, ['add', '-A']);
+    assert.equal(add.status, 0, add.stderr);
+
+    const commit = runGit(directory, ['commit', '-q', '-m', 'initial']);
+    assert.equal(commit.status, 0, commit.stderr);
 }
 
 /**
@@ -390,4 +437,112 @@ test('reports a missing file', () => withTempDirectory((directory) => {
 
     assert.equal(result.status, 2);
     assert.match(output(result), /Cannot read source\/companies\.json/);
+}));
+
+test('accepts a sorted index with --staged', () => withTempDirectory((directory) => {
+    initRepository(directory);
+
+    const companies = sortedFixtures()['source/companies.json'];
+    companies.companies = {
+        zeta: company('Zeta'),
+        alpha: company('Alpha'),
+    };
+    writeJson(directory, 'source/companies.json', companies);
+
+    const worktreeResult = runCli(directory, ['--check']);
+
+    assert.equal(worktreeResult.status, 1);
+
+    const stagedResult = runCli(directory, ['--check', '--staged']);
+
+    assert.equal(stagedResult.status, 0);
+    assert.equal(stagedResult.stdout, '');
+    assert.equal(stagedResult.stderr, '');
+}));
+
+test('reports an unsorted index with --staged', () => withTempDirectory((directory) => {
+    initRepository(directory);
+
+    const companies = sortedFixtures()['source/companies.json'];
+    companies.companies = {
+        zeta: company('Zeta'),
+        alpha: company('Alpha'),
+    };
+    writeJson(directory, 'source/companies.json', companies);
+
+    const add = runGit(directory, ['add', 'source/companies.json']);
+    assert.equal(add.status, 0, add.stderr);
+
+    writeSortedFixtures(directory);
+
+    const worktreeResult = runCli(directory, ['--check']);
+
+    assert.equal(worktreeResult.status, 0);
+
+    const stagedResult = runCli(directory, ['--check', '--staged']);
+
+    assert.equal(stagedResult.status, 1);
+    assert.match(output(stagedResult), /Sorting errors found: source\/companies\.json/);
+}));
+
+test('checks a revision and ignores the working tree', () => withTempDirectory((directory) => {
+    initRepository(directory);
+
+    const companies = sortedFixtures()['source/companies.json'];
+    companies.companies = {
+        zeta: company('Zeta'),
+        alpha: company('Alpha'),
+    };
+    writeJson(directory, 'source/companies.json', companies);
+
+    const worktreeResult = runCli(directory, ['--check']);
+
+    assert.equal(worktreeResult.status, 1);
+
+    const revResult = runCli(directory, ['--check', '--rev', 'HEAD']);
+
+    assert.equal(revResult.status, 0);
+    assert.equal(revResult.stdout, '');
+    assert.equal(revResult.stderr, '');
+}));
+
+test('rejects --apply with a selector', () => withTempDirectory((directory) => {
+    initRepository(directory);
+
+    const stagedResult = runCli(directory, ['--apply', '--staged']);
+
+    assert.equal(stagedResult.status, 2);
+    assert.match(output(stagedResult), /--apply works only with the working tree/);
+
+    const revResult = runCli(directory, ['--apply', '--rev', 'HEAD']);
+
+    assert.equal(revResult.status, 2);
+    assert.match(output(revResult), /--apply works only with the working tree/);
+}));
+
+test('reports a missing revision', () => withTempDirectory((directory) => {
+    initRepository(directory);
+
+    const result = runCli(directory, ['--check', '--rev', 'does-not-exist']);
+
+    assert.equal(result.status, 2);
+    assert.match(output(result), /Cannot read source\/companies\.json from does-not-exist:/);
+}));
+
+test('rejects --rev without a value', () => withTempDirectory((directory) => {
+    writeSortedFixtures(directory);
+
+    const result = runCli(directory, ['--check', '--rev']);
+
+    assert.equal(result.status, 2);
+    assert.match(output(result), /--rev requires a commit SHA/);
+}));
+
+test('rejects --staged together with --rev', () => withTempDirectory((directory) => {
+    writeSortedFixtures(directory);
+
+    const result = runCli(directory, ['--check', '--staged', '--rev', 'HEAD']);
+
+    assert.equal(result.status, 2);
+    assert.match(output(result), /Only one of --staged and --rev can be used/);
 }));
