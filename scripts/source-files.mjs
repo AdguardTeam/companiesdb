@@ -115,6 +115,31 @@ export function sourceExists(cwd, relativePath, selector = WORKTREE_SELECTOR) {
 }
 
 /**
+ * Gets a 1-based line number for a text fragment.
+ *
+ * @param {string} text File text.
+ * @param {string} needle Text fragment.
+ * @returns {number|null} Line number or null.
+ */
+export function findLine(text, needle) {
+    const index = text.indexOf(needle);
+
+    if (index === -1) {
+        return null;
+    }
+
+    let line = 1;
+
+    for (let i = 0; i < index; i += 1) {
+        if (text[i] === '\n') {
+            line += 1;
+        }
+    }
+
+    return line;
+}
+
+/**
  * Parses the shared `--staged` and `--rev <sha>` selector flags.
  *
  * Flags that are not selectors are returned in `remaining`, so callers can

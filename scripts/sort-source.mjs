@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 // eslint-disable-next-line import/extensions, import/no-unresolved
-import { loadSource, parseSelector } from './source-files.mjs';
+import { findLine, loadSource, parseSelector } from './source-files.mjs';
 
 const MAX_REPORTED_IDS = 100;
 const MAX_ANNOTATIONS = 10;
@@ -204,31 +204,6 @@ function applyChanges(files) {
             }
         }
     });
-}
-
-/**
- * Gets a 1-based line number for a text fragment.
- *
- * @param {string} text File text.
- * @param {string} needle Text fragment.
- * @returns {number|null} Line number or null.
- */
-function findLine(text, needle) {
-    const index = text.indexOf(needle);
-
-    if (index === -1) {
-        return null;
-    }
-
-    let line = 1;
-
-    for (let i = 0; i < index; i += 1) {
-        if (text[i] === '\n') {
-            line += 1;
-        }
-    }
-
-    return line;
 }
 
 /**

@@ -98,7 +98,13 @@ It exits with code 1 when it finds an error.
 `sort:apply` sorts the files and normalizes the formatting (4 spaces, LF, final newline).
 `sort:apply` does not remove duplicate `service_id` values. Fix duplicates manually.
 Stage the changes after `sort:apply`.
-`check:data` validates the structure and the references of the whotracks.me files.
+`check:data` validates whotracks.me data merged with the manual override files.
+It attributes each error to the file that defines the effective record; raw
+schema errors stay attributed to the whotracks.me file.
+Raw schema and type errors always fail the check. Raw reference errors in
+overridden records are reported as warnings: unknown `companyId`, unknown
+`categoryId`, or an unknown tracker id in a domain.
+The manual override files must contain all their sections.
 
 By default, the commands read the working tree. Pass `--staged` to check the git
 index, or `--rev <sha>` to check a commit:
