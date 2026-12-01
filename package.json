@@ -6,7 +6,7 @@
     "scripts": {
         "convert": "ts-node index.ts",
         "translate": "ts-node translate.ts",
-        "lint": "eslint .",
+        "lint": "eslint . --ext .js,.mjs,.ts",
         "sort:apply": "node scripts/sort-source.mjs --apply",
         "sort:check": "node scripts/sort-source.mjs --check",
         "check:data": "node scripts/check-data.mjs",

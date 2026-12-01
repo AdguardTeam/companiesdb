@@ -130,7 +130,7 @@ Husky installs the hooks during `yarn install` (the `prepare` script).
   `HEAD` (non-blocking), and `sort:check --staged` checks the sorting.
 - `pre-push` checks every pushed ref with `check:data --rev` and
   `sort:check --rev`, and warns when the pushed range touches a whotracksme file.
-- CI checks the committed tree with `yarn lint`, `yarn sort:check`, and
+- CI checks the committed tree with `yarn lint`, `yarn test`, `yarn sort:check`, and
   `yarn check:data`.
 
 `git commit --no-verify` and `git push --no-verify` bypass the local hooks.

@@ -33,6 +33,9 @@ jobs:
       - name: Check whotracks.me data
         run: yarn check:data
 
+      - name: Test
+        run: yarn test
+
   deploy:
     runs-on: ubuntu-latest
     steps:
