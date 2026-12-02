@@ -228,18 +228,20 @@ type Trackers = TrackersJSON['trackers'];
 
 /**
  * Creates new trackers data by merging whotracksme trackers data with AdGuard trackers data.
- * Also validates the company reference for each tracker.
+ * Also validates the company and category references for each tracker.
  *
  * @param whotracksmeTrackers Whotracksme trackers data.
  * @param adguardTrackers AdGuard trackers data.
  * @param companies Merged companies data.
+ * @param categories Merged categories data.
  * @returns merged trackers data.
- * @throws an error if at least one company reference is invalid.
+ * @throws an error if at least one company reference or category ID is invalid.
  */
 function buildTrackers(
     whotracksmeTrackers: Trackers,
     adguardTrackers: Trackers,
     companies: Companies,
+    categories: TrackersCategories,
 ): Trackers {
     const merged = { ...whotracksmeTrackers };
 
@@ -251,12 +253,19 @@ function buildTrackers(
         merged[id].source = 'AdGuard';
     });
 
-    // Validate the company reference and exit immediately if it's wrong.
+    // Validate the company and category references and exit immediately if they are wrong.
     Object.entries(merged).forEach(([id, tracker]) => {
         if (tracker.companyId === null) {
             consola.warn(`Tracker ${id} has no company ID, consider adding it`);
         } else if (!companies[tracker.companyId]) {
             throw new Error(`Tracker ${id} has an invalid company ID: ${tracker.companyId}`);
+        }
+
+        // The category ID is optional, but when present it must reference
+        // an existing category. Category keys are strings, so cast the ID.
+        if (typeof tracker.categoryId !== 'undefined'
+            && !Object.prototype.hasOwnProperty.call(categories, String(tracker.categoryId))) {
+            throw new Error(`Tracker ${id} has an invalid category ID: ${tracker.categoryId}`);
         }
     });
 
@@ -452,6 +461,7 @@ try {
         whotrackmeTrackersJSON.trackers,
         adguardTrackersJSON.trackers,
         companies,
+        categories,
     );
 
     const trackerDomains = buildTrackersDomains(

@@ -9,6 +9,8 @@ In addition, there's also a file with companies metadata that we use in AdGuard 
 - [Workflow](#workflow)
 - [Naming of branches and commits](#naming-of-branches-and-commits)
 - [Assignment of files](#assignment-of-files)
+- [Sorting](#sorting)
+  - [Git hooks](#git-hooks)
 - [How to add new or rewrite whotracks.me data](#how-to-add-new-or-rewrite-whotracksme-data)
   - [How to add a new company or overwrite whotracks.me data](#how-to-add-a-new-company-or-overwrite-whotracksme-data)
   - [How to add a new tracker or overwrite whotracks.me data](#how-to-add-a-new-tracker-or-overwrite-whotracksme-data)
@@ -64,9 +66,74 @@ The list of trackers and companies is generated from the database [whotracks.me]
 
 - [source/vpn_services.json] contains a list of "Services" that can be added to exclusions in AdGuard VPN apps.
   This file is composed manually and not built from other sources.
-  New services should be added in alphabetical order.
+  Add new services in sorted order. See [Sorting](#sorting).
 - [dist/vpn_services.json] — just a copy of [source/vpn_services.json] with automatically added update time
   if the service has been added or modified.
+
+## Sorting
+
+The manually maintained files in `source/` must be sorted. The comparison uses byte order.
+
+| File                       | Sorted part      | Rule                    |
+| -------------------------- | ---------------- | ----------------------- |
+| `source/companies.json`    | `companies`      | By company ID (key).    |
+| `source/trackers.json`     | `trackers`       | By tracker ID (key).    |
+| `source/trackers.json`     | `trackerDomains` | By tracker ID (value).  |
+| `source/vpn_services.json` | Array items      | By `service_id`.        |
+
+The `categories` object in `source/trackers.json` is not sorted.
+Keys and `service_id` values must be unique.
+Do not change the field order inside objects.
+
+Run these commands from the repository root:
+
+```bash
+yarn sort:check
+yarn sort:apply
+yarn check:data
+```
+
+`sort:check` verifies the order, the duplicates, and the formatting.
+It exits with code 1 when it finds an error.
+`sort:apply` sorts the files and normalizes the formatting (4 spaces, LF, final newline).
+`sort:apply` does not remove duplicate `service_id` values. Fix duplicates manually.
+Stage the changes after `sort:apply`.
+`check:data` validates whotracks.me data merged with the manual override files.
+It attributes each error to the file that defines the effective record; raw
+schema errors stay attributed to the whotracks.me file.
+Raw schema and type errors always fail the check. Raw reference errors in
+overridden records are reported as warnings: unknown `companyId`, unknown
+`categoryId`, or an unknown tracker id in a domain.
+The manual override files must contain all their sections.
+
+By default, the commands read the working tree. Pass `--staged` to check the git
+index, or `--rev <sha>` to check a commit:
+
+```bash
+node scripts/sort-source.mjs --check --staged
+node scripts/sort-source.mjs --check --rev HEAD
+node scripts/check-data.mjs --staged
+node scripts/check-data.mjs --rev HEAD
+```
+
+`sort:apply` works only with the working tree.
+
+The `source/whotracksme.json` and `source/whotracksme_companies.json` files are fetched from whotracks.me.
+Do not edit or sort them. The pre-commit hook warns when one of them differs from `HEAD`.
+
+### Git hooks
+
+Husky installs the hooks during `yarn install` (the `prepare` script).
+
+- `pre-commit` always checks the staged files: `check:data --staged` warns when
+  `source/whotracksme.json` or `source/whotracksme_companies.json` differs from
+  `HEAD` (non-blocking), and `sort:check --staged` checks the sorting.
+- `pre-push` checks every pushed ref with `check:data --rev` and
+  `sort:check --rev`, and warns when the pushed range touches a whotracksme file.
+- CI checks the committed tree with `yarn lint`, `yarn test`, `yarn sort:check`, and
+  `yarn check:data`.
+
+`git commit --no-verify` and `git push --no-verify` bypass the local hooks.
 
 ## How to add new or rewrite whotracks.me data
 
@@ -77,7 +144,7 @@ If you need to add new data or to rewrite [whotracks.me] data:
 
 > **Warning**
 >
-> Add companies and tracker names in alphabetical order. Add tracker domains alphabetically **by value.**
+> Add companies and tracker IDs in sorted order. Add tracker domains sorted **by value.** See [Sorting](#sorting).
 
 ### How to add a new company or overwrite whotracks.me data
 

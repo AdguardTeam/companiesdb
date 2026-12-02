@@ -1,0 +1,20 @@
+zero="0000000000000000000000000000000000000000"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    if [ "$local_sha" = "$zero" ]; then
+        continue
+    fi
+
+    if [ "$remote_sha" != "$zero" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+        changed=$(git diff --name-only "$remote_sha" "$local_sha")
+    else
+        changed=$(git log --name-only --pretty=format: "$local_sha" --not --remotes)
+    fi
+
+    if printf '%s\n' "$changed" | grep -Eq '^source/whotracksme(_companies)?\.json$'; then
+        echo "Warning: source/whotracksme*.json are fetched from whotracks.me. Do not edit them manually."
+    fi
+
+    node scripts/check-data.mjs --rev "$local_sha" || exit 1
+    node scripts/sort-source.mjs --check --rev "$local_sha" || exit 1
+done

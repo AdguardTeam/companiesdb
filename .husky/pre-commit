@@ -1,0 +1,2 @@
+node scripts/check-data.mjs --staged || exit 1
+node scripts/sort-source.mjs --check --staged || exit 1

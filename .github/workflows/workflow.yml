@@ -27,6 +27,15 @@ jobs:
           yarn install
           yarn lint
 
+      - name: Check sorting
+        run: yarn sort:check
+
+      - name: Check whotracks.me data
+        run: yarn check:data
+
+      - name: Test
+        run: yarn test
+
   deploy:
     runs-on: ubuntu-latest
     steps:
